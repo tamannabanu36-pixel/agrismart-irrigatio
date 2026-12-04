@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart | Irrigation Decision Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">🌱 AgriSmart</div>
+    <p class="side-label">MAIN MENU</p>
+
+    <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav" data-page="fields">🌾 Field Management</button>
+    <button class="nav" data-page="weather">☀ Weather</button>
+    <button class="nav" data-page="soil">💧 Soil Monitoring</button>
+    <button class="nav" data-page="irrigation">🚿 Irrigation</button>
+    <button class="nav" data-page="reports">📊 Reports</button>
+
+    <div class="side-bottom">
+      <button class="nav" data-page="settings">⚙ Settings</button>
+      <p>Smart Farming Solutions</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p class="muted">Welcome to your smart farm management system</p>
+      </div>
+
+      <div class="top-actions">
+        <span>📍 Farm One</span>
+        <button id="notificationBtn" class="icon-btn">🔔</button>
+        <button class="profile" data-page="settings">👤</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page active-page">
+
+        <div class="welcome">
+          <div>
+            <h1>Good morning, Farmer! 🌱</h1>
+            <p>Monitor your fields and make smarter irrigation decisions.</p>
+          </div>
+          <span id="todayDate"></span>
+        </div>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <span>🌾 Total Fields</span>
+            <h2 id="fieldCount">0</h2>
+            <small>Registered fields</small>
+          </div>
+
+          <div class="stat-card">
+            <span>💧 Soil Moisture</span>
+            <h2>32%</h2>
+            <small>Current average level</small>
+          </div>
+
+          <div class="stat-card">
+            <span>🌤 Temperature</span>
+            <h2>24°C</h2>
+            <small>Current farm weather</small>
+          </div>
+
+          <div class="stat-card">
+            <span>🚿 Water Status</span>
+            <h2 class="green-text">Normal</h2>
+            <small>Monitoring required</small>
+          </div>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+          <div class="card">
+            <div class="card-heading">
+              <h3>Soil Moisture Forecast</h3>
+
+              <select id="forecastPeriod">
+                <option value="7">7 days</option>
+                <option value="5">5 days</option>
+              </select>
+            </div>
+
+            <div class="chart">
+              <div class="chart-bars" id="moistureChart">
+
+                <div class="bar-wrap">
+                  <div class="bar" style="height:80%"></div>
+                  <span>Mon</span>
+                </div>
+
+                <div class="bar-wrap">
+                  <div class="bar" style="height:74%"></div>
+                  <span>Tue</span>
+                </div>
+
+                <div class="bar-wrap">
+                  <div class="bar" style="height:68%"></div>
+                  <span>Wed</span>
+                </div>
+
+                <div class="bar-wrap">
+                  <div class="bar" style="height:62%"></div>
+                  <span>Thu</span>
+                </div>
+
+                <div class="bar-wrap">
+                  <div class="bar" style="height:55%"></div>
+                  <span>Fri</span>
+                </div>
+
+                <div class="bar-wrap">
+                  <div class="bar warning" style="height:48%"></div>
+                  <span>Sat</span>
+                </div>
+
+                <div class="bar-wrap">
+                  <div class="bar danger" style="height:42%"></div>
+                  <span>Sun</span>
+                </div>
+
+              </div>
+            </div>
+
+            <p class="muted">Illustrative moisture forecast (%)</p>
+          </div>
+
+          <div class="card">
+            <h3>Weather Forecast</h3>
+
+            <div class="weather-main">
+              <span>🌤</span>
+              <div>
+                <h1>24°C</h1>
+                <p>Partly cloudy</p>
+              </div>
+            </div>
+
+            <div class="weather-details">
+              <span>💧 Humidity <b>65%</b></span>
+              <span>💨 Wind <b>12 km/h</b></span>
+              <span>🌧 Rain chance <b>20%</b></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Irrigation Recommendation</h3>
+
+            <div class="recommend">
+              <span class="recommend-icon">💧</span>
+              <div>
+                <h2>15 mm</h2>
+                <p>Suggested irrigation amount</p>
+              </div>
+            </div>
+
+            <p>Recommended schedule</p>
+
+            <ul class="schedule">
+              <li>Tomorrow – 11 AM to 4 PM</li>
+              <li>Thursday – 10 AM to 3 PM</li>
+              <li>Friday – 9 AM to 2 PM</li>
+            </ul>
+
+            <button class="primary-btn" data-page="irrigation">
+              View Recommendation →
+            </button>
+          </div>
+
+          <div class="card alert-card">
+            <h3>Water Stress Alert</h3>
+
+            <div class="alert">
+              <b>⚠ Monitoring Alert</b>
+              <p>Soil moisture is decreasing. Check your irrigation schedule.</p>
+            </div>
+
+            <button class="secondary-btn" data-page="soil">
+              Check Soil Status
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FIELD MANAGEMENT -->
+      <section id="fields" class="page">
+
+        <div class="section-heading">
+          <div>
+            <h1>Field Management</h1>
+            <p>Manage your registered agricultural fields.</p>
+          </div>
+
+          <button class="primary-btn" id="addFieldBtn">+ Add Field</button>
+        </div>
+
+        <div class="card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Field Name</th>
+                  <th>Crop</th>
+                  <th>Area</th>
+                  <th>Moisture</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="fieldTable">
+                <tr>
+                  <td>Field A</td>
+                  <td>Wheat</td>
+                  <td>2 Acres</td>
+                  <td>32%</td>
+                  <td><span class="status warning-status">Monitor</span></td>
+                </tr>
+
+                <tr>
+                  <td>Field B</td>
+                  <td>Rice</td>
+                  <td>3 Acres</td>
+                  <td>45%</td>
+                  <td><span class="status good-status">Healthy</span></td>
+                </tr>
+
+                <tr>
+                  <td>Field C</td>
+                  <td>Maize</td>
+                  <td>1.5 Acres</td>
+                  <td>18%</td>
+                  <td><span class="status danger-status">Critical</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- WEATHER -->
+      <section id="weather" class="page">
+
+        <h1>Weather Forecast</h1>
+        <p class="muted">Weather information for Farm One.</p>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <span>Temperature</span>
+            <h2>24°C 🌤</h2>
+            <small>Partly cloudy</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Humidity</span>
+            <h2>65%</h2>
+            <small>Relative humidity</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Wind Speed</span>
+            <h2>12 km/h</h2>
+            <small>Light breeze</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Rain Probability</span>
+            <h2>20%</h2>
+            <small>Chance of rain</small>
+          </div>
+
+        </div>
+
+        <div class="card">
+          <h3>Weekly Weather</h3>
+
+          <div class="week-weather">
+            <div>Mon <span>🌤</span><b>24°C</b></div>
+            <div>Tue <span>☀️</span><b>22°C</b></div>
+            <div>Wed <span>🌧</span><b>23°C</b></div>
+            <div>Thu <span>🌤</span><b>25°C</b></div>
+            <div>Fri <span>☀️</span><b>25°C</b></div>
+            <div>Sat <span>🌤</span><b>26°C</b></div>
+            <div>Sun <span>🌧</span><b>22°C</b></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SOIL MONITORING -->
+      <section id="soil" class="page">
+
+        <h1>Soil Monitoring</h1>
+        <p class="muted">Monitor soil moisture levels and field conditions.</p>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <span>Average Moisture</span>
+            <h2>32%</h2>
+            <small>All fields</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Healthy Fields</span>
+            <h2>1</h2>
+            <small>Normal moisture</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Warning Fields</span>
+            <h2>1</h2>
+            <small>Needs monitoring</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Critical Fields</span>
+            <h2>1</h2>
+            <small>Needs attention</small>
+          </div>
+
+        </div>
+
+        <div class="card">
+          <h3>Soil Moisture Levels</h3>
+
+          <div class="soil-row">
+            <span>Field A</span>
+            <div class="progress"><div style="width:32%"></div></div>
+            <b>32%</b>
+          </div>
+
+          <div class="soil-row">
+            <span>Field B</span>
+            <div class="progress"><div style="width:45%"></div></div>
+            <b>45%</b>
+          </div>
+
+          <div class="soil-row">
+            <span>Field C</span>
+            <div class="progress"><div style="width:18%"></div></div>
+            <b>18%</b>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- IRRIGATION MANAGEMENT -->
+      <section id="irrigation" class="page">
+
+        <h1>Irrigation Management</h1>
+        <p class="muted">Review and manage irrigation recommendations.</p>
+
+        <div class="card irrigation-card">
+
+          <h3>Recommended Irrigation</h3>
+          <h1 class="green-text">15 mm</h1>
+
+          <p>Suggested amount for the selected field. Confirm using actual soil and crop conditions.</p>
+
+          <label for="fieldSelect">Select Field</label>
+          <select id="fieldSelect">
+            <option>Field A</option>
+            <option>Field B</option>
+            <option>Field C</option>
+          </select>
+
+          <label for="irrigationDate">Irrigation Date</label>
+          <input type="date" id="irrigationDate">
+
+          <label for="waterAmount">Water Amount (mm)</label>
+          <input type="number" id="waterAmount" value="15" min="1">
+
+          <button class="primary-btn" id="saveIrrigation">
+            Save Irrigation Plan
+          </button>
+
+          <p id="irrigationMessage" class="message"></p>
+
+        </div>
+
+      </section>
+
+      <!-- REPORTS & ANALYTICS - AWS -->
+      <section id="reports" class="page">
+
+        <h1>Reports & Analytics</h1>
+        <p class="muted">Review farm monitoring information from AWS.</p>
+
+        <div class="stats">
+
+          <div class="stat-card">
+            <span>🌾 Registered Fields</span>
+            <h2 id="reportFields">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>🚿 Irrigation Plans</span>
+            <h2 id="reportIrrigations">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <span>☁ AWS Connection</span>
+            <h2 id="reportConnection">Checking...</h2>
+          </div>
+
+        </div>
+
+        <!-- FIELD REPORT TABLE -->
+        <div class="card">
+          <h3>Field Status Report</h3>
+
+          <div class="table-scroll">
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Field Name</th>
+                  <th>Crop</th>
+                  <th>Area</th>
+                  <th>Moisture</th>
+                </tr>
+              </thead>
+
+              <tbody id="reportFieldTable">
+                <tr>
+                  <td colspan="4">Loading field data...</td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+
+        <!-- IRRIGATION HISTORY TABLE -->
+        <div class="card">
+          <h3>Irrigation History</h3>
+
+          <div class="table-scroll">
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Field Name</th>
+                  <th>Date</th>
+                  <th>Water Amount</th>
+                </tr>
+              </thead>
+
+              <tbody id="reportIrrigationTable">
+                <tr>
+                  <td colspan="3">Loading irrigation data...</td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+          <button class="primary-btn" id="printReport">
+            Print / Save Report
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settings" class="page">
+
+        <h1>Settings</h1>
+        <p class="muted">Manage your farm information.</p>
+
+        <div class="card irrigation-card">
+
+          <label for="farmName">Farm Name</label>
+          <input type="text" id="farmName" placeholder="Enter farm name">
+
+          <label for="farmLocation">Farm Location</label>
+          <input type="text" id="farmLocation" placeholder="Enter farm location">
+
+          <label for="farmerName">Farmer Name</label>
+          <input type="text" id="farmerName" placeholder="Enter farmer name">
+
+          <button class="primary-btn" id="saveSettings">
+            Save Settings
+          </button>
+
+          <p id="settingsMessage" class="message"></p>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ADD FIELD MODAL -->
+<div class="modal" id="modal">
+
+  <div class="modal-content">
+
+    <h2>Add New Field</h2>
+
+    <label for="newFieldName">Field Name</label>
+    <input type="text" id="newFieldName" placeholder="Enter field name">
+
+    <label for="newCropName">Crop Name</label>
+    <input type="text" id="newCropName" placeholder="Enter crop name">
+
+    <label for="newArea">Area (Acres)</label>
+    <input type="number" id="newArea" placeholder="Enter area" min="0.1">
+
+    <p id="fieldMessage" class="message"></p>
+
+    <div class="modal-actions">
+      <button class="secondary-btn" id="closeModal">Cancel</button>
+      <button class="primary-btn" id="confirmField">Save Field</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
